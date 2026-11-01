@@ -31,35 +31,27 @@
 
     /* --- NAVIGATION --- */
     nav {
-      position: absolute;
-      top: 20px;
-      left: 20px;
+      position: fixed;
+      top: 16px;
+      right: 16px;
       display: flex;
-      gap: 15px;
+      gap: 6px;
       z-index: 100;
     }
 
     .nav-btn {
       text-decoration: none;
-      color: rgba(255, 255, 255, 0.8);
-      background: rgba(255, 255, 255, 0.1);
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-size: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
+      color: #fff;
+      background-color: rgba(95, 44, 130, 0.6);
+      padding: 5px 12px;
+      font-size: 15px;
+      border-radius: 12px;
+      transition: background-color 0.3s, transform 0.2s;
     }
 
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
-      transform: translateY(-2px);
-    }
-
-    .nav-btn[href="reading.html"] {
-      background: rgba(99, 102, 241, 0.3);
-      border-color: rgba(165, 243, 252, 0.5);
+      background-color: rgba(95, 44, 130, 0.85);
+      transform: scale(1.05);
     }
 
     /* --- SCENE & CONTROLS --- */
@@ -292,9 +284,10 @@
 <body>
 
   <nav>
-    <a href="index.html" class="nav-btn">About Me</a>
+    <a href="index.html"    class="nav-btn">About Me</a>
     <a href="projects.html" class="nav-btn">Projects</a>
-    <a href="reading.html" class="nav-btn">Jiao's Jar</a>
+    <a href="reading.html"  class="nav-btn">Jiao's Jar</a>
+    <a href="landbank.html" class="nav-btn">Land Bank</a>
   </nav>
 
   <canvas id="bgCanvas"></canvas>
