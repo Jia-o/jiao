@@ -19,10 +19,10 @@
       overflow: hidden;
       background: linear-gradient(
         to bottom,
-        #e09a3c 0%,   /* darker #ffb347 */
-        #e36a4d 40%,  /* darker #ff7e5f */
-        #b85a63 70%,  /* darker #d66d75 */
-        #4b1f68 100%  /* darker #5f2c82 */
+        #e09a3c 0%,
+        #e36a4d 40%,
+        #b85a63 70%,
+        #4b1f68 100%
       );
     }
 
@@ -35,8 +35,7 @@
       animation: twinkle 6s infinite ease-in-out alternate;
       pointer-events: none;
     }
-  
-    /* Small distant stars */
+
     .background::before {
       background-image:
         radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
@@ -46,8 +45,7 @@
       background-size: 200px 200px;
       animation-duration: 7s;
     }
-  
-    /* Slightly brighter stars */
+
     .background::after {
       background-image:
         radial-gradient(1.5px 1.5px at 10% 50%, rgba(255,255,255,0.9), transparent),
@@ -56,100 +54,93 @@
       background-size: 300px 300px;
       animation-duration: 5s;
     }
-  
+
     @keyframes twinkle {
-      0% {
-        opacity: 0.6;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1.05);
-      }
+      0%   { opacity: 0.6; transform: scale(1); }
+      100% { opacity: 1;   transform: scale(1.05); }
+    }
+
+    /* Nav — top-right fixed */
+    nav {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: #fff;
+      background-color: rgba(95, 44, 130, 0.6);
+      padding: 5px 12px;
+      font-size: 15px;
+      border-radius: 12px;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(95, 44, 130, 0.85);
+      transform: scale(1.05);
     }
 
     body {
       font-family: "Segoe UI", system-ui, sans-serif;
       line-height: 1.7;
-      color: #3b3b3b;
+      color: rgba(255, 255, 255, 0.9);
       background: transparent;
     }
 
     .container {
       max-width: 900px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 6rem 1.5rem 5rem;
     }
 
-    nav a {
-      color: #5f5bd6;
-      text-decoration: none;
-      margin: 0 6px;
-    }
-
+    /* Header — no frosted glass */
     header {
-      font-family: "Segoe UI", system-ui, sans-serif;
       margin-bottom: 3.5rem;
-      padding: 2.5rem 2rem;
-      background: rgba(220, 220, 220, 0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px); 
-      border: 1px solid rgba(255, 255, 255, 0.2); 
-      border-radius: 32px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem 0;
       text-align: center;
     }
 
     header h1 {
-      font-size: 2.6rem;
-      margin-bottom: 0.75rem;
+      font-size: 2.8rem;
       font-weight: 500;
+      color: #fff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+      margin-bottom: 0.6rem;
     }
 
     header p {
-      font-size: 1.1rem;
-      color: #777;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.72);
     }
 
+    header a {
+      color: rgba(255, 210, 160, 0.95);
+      text-decoration: none;
+    }
+
+    header a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section — no frosted glass */
     section {
-      margin-bottom: 3rem;
-      padding: 2.5rem 2rem;
-      background: rgba(220, 220, 220, 0.6);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 28px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.05);
+      margin-bottom: 3.5rem;
+      padding: 0 0.25rem;
     }
 
     section h2 {
-      font-size: 1.9rem;
-      margin-bottom: 1.2rem;
+      font-size: 1.75rem;
       font-weight: 500;
-    }
-
-    .video-container {
-      max-width: 100%;
-      aspect-ratio: 16/9;
-      margin-top: 1rem;
-      display: none;
-    }
-
-    .video-container iframe {
-      width: 100%;
-      height: 100%;
-      border-radius: 12px;
-      border: none;
-    }
-
-    .show-video {
-      display: block;
-    }
-
-    .about p {
-      font-size: 1.05rem;
-      color: #4a4a4a;
-      max-width: 70ch;
+      color: #fff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .projects-list {
@@ -159,7 +150,9 @@
       margin-top: 2rem;
     }
 
+    /* Project card — kept as-is */
     .project-card {
+      display: block;
       border-radius: 26px;
       padding: 1.75rem 1.5rem;
       background: rgba(255, 255, 255, 0.2);
@@ -167,6 +160,8 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
+      text-decoration: none;
+      color: inherit;
     }
 
     .project-card:hover {
@@ -174,91 +169,50 @@
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.08);
     }
 
+    /* 16:9 image / placeholder */
+    .project-image,
+    .project-image-placeholder {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+
+    .project-image-placeholder {
+      border: 2px dashed rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .project-card h3 {
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.5rem;
       font-size: 1.25rem;
       font-weight: 500;
+      color: #2b2b2b;
     }
 
     .project-card p {
       font-size: 0.95rem;
       color: #555;
-      margin-bottom: 1rem;
-    }
-
-    .project-card a {
-      display: inline-block;
-      padding: 0.5rem 1.1rem;
-      border-radius: 999px; /* pill shape */
-      font-size: 0.9rem;
-      color: #5f5bd6;
-      background-color: #ffffff;
-      text-decoration: none;
-
-      /* main shadow on top/right, subtle shadow on left/bottom */
-      box-shadow: 
-          4px -4px 15px rgba(0, 0, 0, 0.25),  /* top/right */
-          -2px 2px 5px rgba(0, 0, 0, 0.1);    /* left/bottom subtle */
-
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .project-card a:hover {
-      background-color: #f5f3ff;
-      transform: translateY(-2px);
-      box-shadow: 
-          6px -6px 20px rgba(0, 0, 0, 0.3),  /* top/right stronger on hover */
-          -2px 2px 5px rgba(0, 0, 0, 0.12);  /* left/bottom subtle */
-    }
-
-
-    .project-summary {
-      transition: opacity 0.3s ease;
-    }
-
-    .project-details {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.4s ease, opacity 0.3s ease;
-    }
-
-    .project-card.open .project-details {
-      max-height: 300px;
-      opacity: 1;
-      margin-top: 1rem;
-    }
-
-    .project-card.open .project-summary {
-      opacity: 0.6;
     }
 
     footer {
       text-align: center;
       font-size: 0.9rem;
-      color: #888;
+      color: rgba(255, 255, 255, 0.45);
       margin-top: 3rem;
-    }
-    
-    nav {
-      display: flex;
-      gap: 1px;
-      margin-top: 12px;
-    }
-
-    .nav-btn {
-      text-decoration: none;
-      color: #fff;
-      background-color: rgba(95, 44, 130, 0.6); 
-      padding: 2px 6px; 
-      font-size: 18px; 
-      border-radius: 12px; 
-      transition: background-color 0.3s, transform 0.2s;
-    }
-
-    .nav-btn:hover {
-      background-color: rgba(95, 44, 130, 0.8); 
-      transform: scale(1.05); 
     }
   </style>
 </head>
@@ -268,10 +222,11 @@
   <div class="background"></div>
 
   <nav>
-    <a href="index.html" class="nav-btn">About Me</a>
+    <a href="index.html"    class="nav-btn">About Me</a>
     <a href="projects.html" class="nav-btn">Projects</a>
-    <a href="reading.html" class="nav-btn">Jiao's Jar</a>
-  </nav> 
+    <a href="reading.html"  class="nav-btn">Jiao's Jar</a>
+    <a href="landbank.html" class="nav-btn">Land Bank</a>
+  </nav>
 
   <div class="container">
     <header>
@@ -284,41 +239,29 @@
 
       <div class="projects-list">
 
-        <div class="project-card" onclick="this.classList.toggle('open')">
+        <a class="project-card" href="landbank.html">
+          <div class="project-image-placeholder">16:9 image placeholder</div>
+          <h3>Land Bank</h3>
+          <p>Lorem ipsum dolor sit amet, a placeholder project exploring consectetur adipiscing elit.</p>
+        </a>
+
+        <a class="project-card" href="reading.html" target="_blank" rel="noopener">
+          <div class="project-image"><img src="assets/projects/jar.png" alt="Jiao's Jar 3D screenshot" /></div>
           <h3>Jiao's Jar 3D</h3>
-          <p class="project-summary">
-            A digital library which is a computer graphics implementation of my “best reads” list.
-          </p>
-          <div class="project-details">
-            <p>Languages: JavaScipt, HTML</p>
-            <p>Tools: three.js, PointerLockControls </p>
-            <a href="https://youtu.be/L33VzV6fu_E">View Project</a>
-          </div>
-        </div>
+          <p>A digital library which is a computer graphics implementation of my "best reads" list.</p>
+        </a>
 
-        <div class="project-card" onclick="this.classList.toggle('open')">
+        <a class="project-card" href="https://github.com/zhaju/intake" target="_blank" rel="noopener">
+          <div class="project-image"><img src="assets/projects/intake.png" alt="Intake screenshot" /></div>
           <h3>Intake</h3>
-          <p class="project-summary">
-            An AI agent that fills out administrative forms by extracting info from conversations with patients. 
-          </p>
-          <div class="project-details">
-            <p>Languages: Python, JavaScript</p>
-            <p>Tools: React, Livekit, Fast API, Claude API</p>
-            <a href="https://youtu.be/9DvaMQiiW1o">View Project</a>
-          </div>
-        </div>
+          <p>An AI agent that fills out administrative forms by extracting info from conversations with patients.</p>
+        </a>
 
-        <div class="project-card" onclick="this.classList.toggle('open')">
+        <a class="project-card" href="https://github.com/zhaju/ChatGPTree" target="_blank" rel="noopener">
+          <div class="project-image"><img src="assets/projects/chatgptree.png" alt="LLM Calculator screenshot" /></div>
           <h3>LLM Calculator</h3>
-          <p class="project-summary">
-            Browser extension that calculates the real-time environmental impacts of LLM usage.
-          </p>
-          <div class="project-details">
-            <p>Languages: python, javascript</p>
-            <p>Tools: Chrome Developer Kit</p>
-            <a href="https://youtu.be/8IOCYtGv_uI">View Project</a>
-          </div>
-        </div>
+          <p>Browser extension that calculates the real-time environmental impacts of LLM usage.</p>
+        </a>
 
       </div>
     </section>
