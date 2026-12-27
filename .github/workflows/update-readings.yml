@@ -1,9 +1,9 @@
-name: Update reading list
+name: Update readings.json from Google Doc
 
 on:
   schedule:
-    - cron: "0 */6 * * *"   # every 6 hours (UTC)
-  workflow_dispatch:         # lets you run it manually from the Actions tab
+    - cron: "17 9 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,23 +13,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install dependencies
-        run: pip install google-api-python-client google-auth
-
-      - name: Build readings.json
+      - run: pip install google-auth requests
+      - name: Rebuild readings.json
         env:
-          GOOGLE_CREDS: ${{ secrets.GOOGLE_CREDS }}
-          DOC_ID: ${{ secrets.DOC_ID }}
-        run: python scripts/build_readings.py
-
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          READINGS_DOC_ID: 16ImynYYJy4jRYFo4Vcioq_XSkj53ToeHfyXKaBW18Fg
+        run: python scripts/update_readings.py
       - name: Commit if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add readings.json
-          git diff --cached --quiet || (git commit -m "Update reading list" && git push)
+          if git diff --quiet readings.json; then
+            echo "No changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898729+github-actions[bot]@users.noreply.github.com"
+            git add readings.json
+            git commit -m "chore: update readings.json from Google Doc"
+            git push
+          fi

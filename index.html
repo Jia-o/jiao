@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jiaooooo</title>
+  <title>Jiao</title>
   <style>
     * {
       margin: 0;
@@ -67,22 +67,48 @@
       background: linear-gradient(to top, rgba(0,0,0,0.35), transparent);
     }
 
-    /* ✈ Paper plane */
+    /* ✈ Paper plane (origami dart). Three layers so animations never fight:
+       .plane flies across the screen, .plane-bob drifts on the air, .plane-roll does the barrel roll */
     .plane {
       position: fixed;
       top: 40%;
-      width: 90px;
-      height: 40px;
-      filter: drop-shadow(2px 3px 4px rgba(0,0,0,0.25));
-      animation: fly 10s ease-in-out infinite;
-      transform-origin: center;
+      left: 0;
+      width: 100px;
+      height: 50px;
       z-index: 0;
       pointer-events: none;
+      animation: fly 12s ease-in-out infinite;
     }
 
-    .do-roll {
-      z-index: 9999 !important;
-      animation: fly 10s ease-in-out infinite, barrel-roll 0.8s linear !important;
+    .plane.do-roll { z-index: 9999; }
+
+    .plane-bob {
+      width: 100%;
+      height: 100%;
+      animation: bob 2.8s ease-in-out infinite alternate;
+    }
+
+    .plane-roll {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 12px 5px rgba(40, 10, 60, 0.2));
+    }
+
+    .plane.do-roll .plane-roll { animation: barrel-roll 0.8s linear; }
+
+    .plane svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+    @keyframes fly {
+      0%   { transform: translateX(-160px)              translateY(0)     scaleX(1);  }
+      45%  { transform: translateX(calc(100vw + 160px)) translateY(-40px) scaleX(1);  }
+      50%  { transform: translateX(calc(100vw + 160px)) translateY(-40px) scaleX(-1); }
+      95%  { transform: translateX(-160px)              translateY(20px)  scaleX(-1); }
+      100% { transform: translateX(-160px)              translateY(0)     scaleX(1);  }
+    }
+
+    @keyframes bob {
+      from { transform: translateY(-4px) rotate(-3deg); }
+      to   { transform: translateY(4px)  rotate(2deg);  }
     }
 
     @keyframes barrel-roll {
@@ -90,12 +116,28 @@
       to   { transform: rotate(360deg); }
     }
 
-    @keyframes fly {
-      0%   { left: -200px;              transform: scaleX(1)  translateY(0)    rotate(6deg);  }
-      40%  { left: calc(100% + 200px);  transform: scaleX(1)  translateY(-40px) rotate(-6deg); }
-      50%  { left: calc(100% + 200px);  transform: scaleX(-1); }
-      90%  { left: -200px;              transform: scaleX(-1) translateY(20px)  rotate(6deg);  }
-      100% { left: -200px;              transform: scaleX(1)  translateY(0)    rotate(6deg);  }
+    /* Dashed trail: little dashes dropped behind the plane, each fading on its own.
+       They live in their own layer, so they don't follow the plane's roll. */
+    .trail-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .dash {
+      position: absolute;
+      width: 7px;
+      height: 1.6px;
+      border-radius: 1px;
+      background: rgba(255, 255, 255, 0.85);
+      animation: evaporate 0.9s ease-out forwards;
+    }
+
+    @keyframes evaporate {
+      from { opacity: 0.85; transform: translate(-50%, -50%) rotate(var(--a)) scaleX(1); }
+      to   { opacity: 0;    transform: translate(-50%, -50%) rotate(var(--a)) translateY(3px) scaleX(0.35); }
     }
 
     /* Barrel-roll FAB */
@@ -293,18 +335,22 @@
     <div class="horizon"></div>
   </div>
 
-  <!-- Paper plane (CSS/SVG, no image) -->
-  <div class="plane">
-    <svg viewBox="0 0 90 40" xmlns="http://www.w3.org/2000/svg" width="90" height="40">
-      <!-- Upper wing surface -->
-      <polygon points="90,20 0,2 28,20"  fill="rgba(245,245,245,0.95)"/>
-      <!-- Lower fold -->
-      <polygon points="90,20 0,38 28,20" fill="rgba(205,205,205,0.85)"/>
-      <!-- Tail panel between trailing edges -->
-      <polygon points="0,2 0,38 28,20"   fill="rgba(228,228,228,0.90)"/>
-      <!-- Center crease -->
-      <line x1="28" y1="20" x2="90" y2="20" stroke="rgba(170,170,170,0.45)" stroke-width="0.8"/>
-    </svg>
+  <!-- Paper plane: origami dart, nose pointing right -->
+  <div class="trail-layer"></div>
+  <div class="plane" aria-hidden="true">
+    <div class="plane-bob">
+      <div class="plane-roll">
+        <svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="98,24 10,4 30,18"  fill="#e7e2ee"/>  <!-- far wing -->
+          <polygon points="98,24 2,14 30,18"  fill="#ffffff"/>  <!-- near wing, top facet -->
+          <polygon points="98,24 2,14 34,26"  fill="#f1eef5"/>  <!-- near wing, lower facet -->
+          <polygon points="98,24 34,26 24,40" fill="#c6bed4"/>  <!-- keel -->
+          <polygon points="34,26 24,40 30,27" fill="#a79dba"/>  <!-- keel's inner fold -->
+          <line x1="2" y1="14" x2="98" y2="24" stroke="rgba(255,255,255,0.9)" stroke-width="0.6"/>
+          <line x1="34" y1="26" x2="98" y2="24" stroke="rgba(120,105,140,0.4)" stroke-width="0.6"/>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <button class="barrel-roll-fab" onclick="doBarrelRoll()">✈️</button>
@@ -313,7 +359,7 @@
     <a href="index.html"    class="nav-btn">About Me</a>
     <a href="projects.html" class="nav-btn">Projects</a>
     <a href="reading.html"  class="nav-btn">Jiao's Jar</a>
-    <a href="landbank.html" class="nav-btn">Land Bank</a>
+    <a href="landbank.html" class="nav-btn">Landbank</a>
   </nav>
 
   <div class="container">
@@ -325,59 +371,50 @@
 
     <section class="about">
       <h2>About Me</h2>
-      <p>Hi! I'm a Cognitive Science and AI student at Carnegie Mellon University. I have:</p>
+      <p>Hello! I'm a Cognitive Science and AI student at Carnegie Mellon University. I have:</p>
       <ul>
-        <li>Received Berkeley StEP ($10k) and Microsoft for AI ($20k) grants</li>
-        <li>Won the Most Significant Sustainability Innovation Award at TartanHacks</li>
-        <li>Created projects that were adopted into 5+ hospitals and helplines around North America</li>
-        <li>Won a record 4x Alberta Provincial Debate Championships and recieved the Apollo Fellowship ($10k)</li>
+        <li>Won the <strong>Most Significant Sustainability</strong> Innovation award at TartanHacks 2025</li>
+        <li>Been awarded the <strong>Apollo Fellowship</strong> for ranking among the top 40 collegiate debaters globally</li>
+        <li>Won an <strong>Open Philanthropy Cause Exploration</strong> prize for postpartum depression research</li>
       </ul>
-      <p><a href="projects.html">View full projects portfolio →</a></p>
+      <p><a href="projects.html">Check out my projects here →</a></p>
     </section>
 
     <section>
       <h2>Experience</h2>
-
-      <!-- <div class="experience-entry">
-        <div class="exp-logo"><img src="assets/experiences/forge.jpg" alt="Community Forge logo" /></div>
-        <div class="exp-content">
-          <h3>Software Engineer</h3>
-          <p class="exp-meta">Community Forge &nbsp;·&nbsp; August 2026 – Present</p>
-          <ul>
-            <li>was cool :)</li>
-          </ul>
-        </div>
-      </div> -->
-
-      <div class="experience-entry">
-        <div class="exp-logo"><img src="assets/experiences/wilkinsburg.png" alt="Wilkinsburg Land Bank logo" /></div>
-        <div class="exp-content">
-          <h3>Data Analyst Intern</h3>
-          <p class="exp-meta">Wilkinsburg Land Bank &nbsp;·&nbsp; May 2026 – August 2026</p>
-          <ul>
-            <li>Developed mapping tools for hypothesis-driven analysis and decision-making.</li>
-          </ul>
-        </div>
-      </div>
-
       <div class="experience-entry">
         <div class="exp-logo"><img src="assets/experiences/cmu.png" alt="CMU logo" /></div>
         <div class="exp-content">
-          <h3>Computer Science Teaching Assistant</h3>
-          <p class="exp-meta">CMU School of Computer Science &nbsp;·&nbsp; June 2025 – Present</p>
+          <h3>Computer Science Lead TA</h3>
+          <p class="exp-meta">Carnegie Mellon University &nbsp;·&nbsp; June 2025 - Present</p>
           <ul>
-            <li>Head TA for the highest-enrollment course at CMU and one of the top CS courses nationwide</li>
+            <li>Independently designed and deployed CMU's first AI grading system, reducing grading errors by 50%+ and saving 200 TA-hours/week.</li>
+            <li>Engineered an end-to-end AI grading pipeline integrating OCR, student identity verification, LLM-based code evaluation, QA scripts, and human review.</li>
+            <li>Lead 50+ TAs supporting 500 students, overseeing hiring, training, and performance management.</li>
           </ul>
         </div>
       </div>
-
       <div class="experience-entry">
-        <div class="exp-logo"><img src="assets/experiences/stanford.png" alt="Stanford Department of Psychology logo" /></div>
+        <div class="exp-logo"><img src="assets/experiences/forge.jpg" alt="Community Forge logo" /></div>
         <div class="exp-content">
-          <h3>Nanotechnology Developer</h3>
-          <p class="exp-meta">Stanford Department of Psychology &nbsp;·&nbsp; Aug 2023 – Aug 2024</p>
+          <h3>Data Engineer Intern</h3>
+          <p class="exp-meta">Community Forge &nbsp;·&nbsp; May 2026 - August 2026</p>
           <ul>
-            <li>Prototyped nanobots for opioid relapse detection</li>
+            <li>Made an interactive GIS mapping tool with parcel-level data using JavaScript.</li>
+            <li>Designed a metadata framework, including data dictionaries and a documented registry of proxy indicators across 8,000 parcels and 5+ data sources.</li>
+            <li>Drove product adoption across 4 nonprofit organizations.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="experience-entry">
+        <div class="exp-logo"><img src="assets/experiences/centre.jpeg" alt="Distress Centre Calgary logo" /></div>
+        <div class="exp-content">
+          <h3>Crisis Line Responder</h3>
+          <p class="exp-meta">Distress Centre Calgary &nbsp;·&nbsp; September 2021 - May 2025</p>
+          <ul>
+            <li>Provided crisis intervention and risk de-escalation services to 500+ callers, with a 4.9/5 satisfaction score.</li>
+            <li>Contributed to organizational rebranding initiatives to improve service accessibility and engagement among younger populations.</li>
+            <li>2023-24 Employee of the Year based on caller satisfaction scores and supervisor assessments.</li>
           </ul>
         </div>
       </div>
@@ -392,6 +429,39 @@
       plane.classList.add('do-roll');
       setTimeout(() => { plane.classList.remove('do-roll'); }, 800);
     }
+
+    // Trail: every ~13px of flight, drop a dash a little behind the tail. Positions come from
+    // .plane-bob, which follows the flight path but not the roll, so the trail stays straight.
+    (function startTrail() {
+      const layer = document.querySelector('.trail-layer');
+      const bob = document.querySelector('.plane-bob');
+      let last = null, travelled = 0;
+      function tick() {
+        const b = bob.getBoundingClientRect();
+        const x = b.left + b.width / 2, y = b.top + b.height / 2;
+        if (last) {
+          const dx = x - last.x, dy = y - last.y, step = Math.hypot(dx, dy);
+          travelled += step;
+          if (step > 0.2 && travelled >= 13) {
+            travelled = 0;
+            const gap = b.width / 2 + 10;
+            const tx = x - (dx / step) * gap, ty = y - (dy / step) * gap + 4;
+            if (tx > -10 && tx < innerWidth + 10) {
+              const dash = document.createElement('span');
+              dash.className = 'dash';
+              dash.style.left = tx + 'px';
+              dash.style.top = ty + 'px';
+              dash.style.setProperty('--a', Math.atan2(dy, dx) + 'rad');
+              dash.addEventListener('animationend', () => dash.remove());
+              layer.appendChild(dash);
+            }
+          }
+        }
+        last = { x, y };
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
   </script>
 </body>
 </html>
