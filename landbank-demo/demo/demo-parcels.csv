@@ -3,7 +3,7 @@ parcelID,propertyValue,propertyCondition,useDescription,ownerDescription,forclos
 ,Total market value of land and buildings together,"Score for condition, desirability and utility, with the weight on condition",,,,,,The combined dollar amount of all active liens,,,Date of the most recent sale (excludes love & affection),,The number of symbolic 'love and affection' family transfers recorded since 2012,,Classification of the parcel's use.,Whether the property is legally owned - does not imply its cared for or used,"Whether the owner has changed since 2012, where 'no' means it has had the same owner or no owner",Classification of a parcel's legal owner,Whether the property currently owes taxes to the government,,,
 ,continuous,discrete,categorical,,date,,,continuous,,,date,,,date,categorical,boolean,boolean,categorical,boolean,,,
 ,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,WPRDC,
-,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE
+,TRUE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE,FALSE,FALSE,TRUE,TRUE,FALSE,FALSE,FALSE
 0176M00210000000,29400,4,TWO FAMILY,REGULAR-ETAL,N/A,,5,1375.95,0,,,,0,,Building (residential),TRUE,FALSE,Individuals (unmarried),TRUE,FALSE,N/A,FALSE
 0176K00062000000,124600,N/A,APART: 5-19 UNITS,REGULAR,N/A,,0,0,0,,,,0,,Building (residential),TRUE,FALSE,Individual (singular),FALSE,FALSE,N/A,FALSE
 0232M00065000000,38300,4,SINGLE FAMILY,CORPORATION,12/05/2013,37596.53,0,0,1,44000,01/12/2022,VALID SALE,0,,Building (residential),TRUE,TRUE,Corporation,FALSE,TRUE,1.148825065,TRUE
